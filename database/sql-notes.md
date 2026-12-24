@@ -426,15 +426,29 @@ DATEDIFF, DATEADD, FORMAT упрощают работу с датами.
 ## Task 28 — C# + SQL: подключение и SELECT
 
 ### Код (C#)
+```csharp
 using Microsoft.Data.SqlClient;
-var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION") ?? "Server=localhost;Database=PracticeDB;Trusted_Connection=True;TrustServerCertificate=True;";
-try {
+
+var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION")
+    ?? "Server=localhost;Database=PracticeDB;Trusted_Connection=True;TrustServerCertificate=True;";
+
+try
+{
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
+
     using var cmd = new SqlCommand("SELECT EmployeeName, Salary FROM Employees", conn);
     using var reader = await cmd.ExecuteReaderAsync();
-    while (await reader.ReadAsync()) Console.WriteLine($"{reader.GetString(0)} — {reader.GetDecimal(1)}");
-} catch (SqlException ex) { Console.WriteLine($"SQL ошибка: {ex.Message}"); }
+
+    while (await reader.ReadAsync())
+    {
+        Console.WriteLine(reader.GetString(0) + " — " + reader.GetDecimal(1));
+    }
+}
+catch (SqlException ex)
+{
+    Console.WriteLine("SQL ошибка: " + ex.Message);
+}
 
 ### Результат
 Выведены все 10 сотрудников с зарплатами.
@@ -447,14 +461,20 @@ Microsoft.Data.SqlClient + OpenAsync + SqlDataReader — базовый набо
 ## Task 29 — C# + SQL: параметризованный INSERT
 
 ### Код (C#)
-async Task AddEmployee(string name, decimal salary, int departmentId) {
-    var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION")!;
+async Task AddEmployee(string name, decimal salary, int departmentId)
+{
+    var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION");
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
-    using var cmd = new SqlCommand("INSERT INTO Employees (EmployeeName, Salary, HireDate, DepartmentId) VALUES (@name, @salary, GETDATE(), @deptId)", conn);
+
+    using var cmd = new SqlCommand(
+        "INSERT INTO Employees (EmployeeName, Salary, HireDate, DepartmentId) " +
+        "VALUES (@name, @salary, GETDATE(), @deptId)", conn);
+
     cmd.Parameters.AddWithValue("@name", name);
     cmd.Parameters.AddWithValue("@salary", salary);
     cmd.Parameters.AddWithValue("@deptId", departmentId);
+
     await cmd.ExecuteNonQueryAsync();
 }
 
@@ -469,19 +489,26 @@ async Task AddEmployee(string name, decimal salary, int departmentId) {
 ## Task 30 — C# + SQL: мини-отчёт по отделам
 
 ### Код (C#)
-async Task PrintDepartmentReport() {
-    var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION")!;
+async Task PrintDepartmentReport()
+{
+    var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION");
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
-    var sql = "SELECT d.DepartmentName, COUNT(e.EmployeeId) AS EmpCount, AVG(e.Salary) AS AvgSalary FROM Departments d LEFT JOIN Employees e ON d.DepartmentId = e.DepartmentId GROUP BY d.DepartmentName";
+
+    var sql = "SELECT d.DepartmentName, COUNT(e.EmployeeId) AS EmpCount, AVG(e.Salary) AS AvgSalary " +
+              "FROM Departments d LEFT JOIN Employees e ON d.DepartmentId = e.DepartmentId " +
+              "GROUP BY d.DepartmentName";
+
     using var cmd = new SqlCommand(sql, conn);
     using var reader = await cmd.ExecuteReaderAsync();
-    Console.WriteLine($"{"Отдел",-20} {"Сотрудников",12} {"Средняя ЗП",12}");
-    while (await reader.ReadAsync()) {
+
+    Console.WriteLine("Отдел                Сотрудников   Средняя ЗП");
+    while (await reader.ReadAsync())
+    {
         var name = reader.GetString(0);
         var count = reader.GetInt32(1);
-        var avg = reader.IsDBNull(2) ? 0 : reader.GetDecimal(2);
-        Console.WriteLine($"{name,-20} {count,12} {avg,12:F2}");
+        var avg = reader.IsDBNull(2) ? 0m : reader.GetDecimal(2);
+        Console.WriteLine(name.PadRight(20) + " " + count.ToString().PadLeft(11) + " " + avg.ToString("F2").PadLeft(12));
     }
 }
 
