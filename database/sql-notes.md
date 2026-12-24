@@ -426,7 +426,6 @@ DATEDIFF, DATEADD, FORMAT упрощают работу с датами.
 ## Task 28 — C# + SQL: подключение и SELECT
 
 ### Код (C#)
-```csharp
 using Microsoft.Data.SqlClient;
 
 var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION")
