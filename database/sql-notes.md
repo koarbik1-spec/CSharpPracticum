@@ -435,10 +435,8 @@ try
 {
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
-
     using var cmd = new SqlCommand("SELECT EmployeeName, Salary FROM Employees", conn);
     using var reader = await cmd.ExecuteReaderAsync();
-
     while (await reader.ReadAsync())
     {
         Console.WriteLine(reader.GetString(0) + " — " + reader.GetDecimal(1));
@@ -465,15 +463,12 @@ async Task AddEmployee(string name, decimal salary, int departmentId)
     var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION");
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
-
     using var cmd = new SqlCommand(
         "INSERT INTO Employees (EmployeeName, Salary, HireDate, DepartmentId) " +
         "VALUES (@name, @salary, GETDATE(), @deptId)", conn);
-
     cmd.Parameters.AddWithValue("@name", name);
     cmd.Parameters.AddWithValue("@salary", salary);
     cmd.Parameters.AddWithValue("@deptId", departmentId);
-
     await cmd.ExecuteNonQueryAsync();
 }
 
@@ -493,14 +488,11 @@ async Task PrintDepartmentReport()
     var connStr = Environment.GetEnvironmentVariable("PRACTICE_DB_CONNECTION");
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
-
     var sql = "SELECT d.DepartmentName, COUNT(e.EmployeeId) AS EmpCount, AVG(e.Salary) AS AvgSalary " +
               "FROM Departments d LEFT JOIN Employees e ON d.DepartmentId = e.DepartmentId " +
               "GROUP BY d.DepartmentName";
-
     using var cmd = new SqlCommand(sql, conn);
     using var reader = await cmd.ExecuteReaderAsync();
-
     Console.WriteLine("Отдел                Сотрудников   Средняя ЗП");
     while (await reader.ReadAsync())
     {
