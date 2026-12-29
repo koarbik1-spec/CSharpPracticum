@@ -1,9 +1,10 @@
 bin/
 obj/
 .vs/
+packages/
 *.user
+*.suo
 *.mdf
 *.ldf
 *.bak
 .env
-appsettings.Development.json
