@@ -1,0 +1,60 @@
+﻿<Window x:Class="FinanceTracker.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="620" Width="440"
+        WindowStartupLocation="CenterOwner"
+        Background="#0F172A" Foreground="#E2E8F0"
+        FontFamily="Segoe UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" VerticalAlignment="Center">
+            <TextBlock x:Name="lblHeader" Text="Вход в систему" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Логин" Foreground="#94A3B8"/>
+            <TextBox x:Name="txtLogin" Margin="0,4,0,12" Height="32"/>
+
+            <TextBlock Text="Пароль" Foreground="#94A3B8"/>
+            <Grid Margin="0,4,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="36"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <PasswordBox x:Name="txtPassword" Height="32" PasswordChanged="TxtPassword_PasswordChanged"/>
+                    <TextBox x:Name="txtPasswordVisible" Height="32" Visibility="Collapsed" TextChanged="TxtPasswordVisible_TextChanged"/>
+                </Grid>
+                <Button Grid.Column="1" x:Name="BtnTogglePass" Content="👁" Click="BtnTogglePass_Click" Margin="4,0,0,0" Padding="0"/>
+            </Grid>
+
+            <StackPanel x:Name="ConfirmPanel" Visibility="Collapsed">
+                <TextBlock Text="Повторите пароль" Foreground="#94A3B8"/>
+                <Grid Margin="0,4,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="36"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0">
+                        <PasswordBox x:Name="txtPassword2" Height="32" PasswordChanged="TxtPassword2_PasswordChanged"/>
+                        <TextBox x:Name="txtPassword2Visible" Height="32" Visibility="Collapsed" TextChanged="TxtPassword2Visible_TextChanged"/>
+                    </Grid>
+                    <Button Grid.Column="1" x:Name="BtnTogglePass2" Content="👁" Click="BtnTogglePass2_Click" Margin="4,0,0,0" Padding="0"/>
+                </Grid>
+
+                <TextBlock Text="Секретный вопрос" Foreground="#94A3B8"/>
+                <ComboBox x:Name="cbQuestion" Margin="0,4,0,10" Height="32">
+                    <ComboBoxItem Content="Кличка первого питомца?"/>
+                    <ComboBoxItem Content="Город, где вы родились?"/>
+                    <ComboBoxItem Content="Девичья фамилия матери?"/>
+                    <ComboBoxItem Content="Любимое блюдо?"/>
+                </ComboBox>
+
+                <TextBlock Text="Ответ на вопрос" Foreground="#94A3B8"/>
+                <TextBox x:Name="txtAnswer" Margin="0,4,0,12" Height="32"/>
+            </StackPanel>
+
+            <Button x:Name="BtnSubmit" Content="Войти" Height="40" Click="BtnSubmit_Click" Background="#3B82F6" Foreground="White"/>
+            <Button x:Name="BtnSwitch" Content="Зарегистрироваться" Height="34" Margin="0,8,0,0" Click="BtnSwitch_Click"/>
+            <Button x:Name="BtnForgot" Content="Забыли пароль?" Height="30" Margin="0,8,0,0" Click="BtnForgot_Click"/>
+            <TextBlock x:Name="lblStatus" Foreground="#EF4444" Margin="0,10,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

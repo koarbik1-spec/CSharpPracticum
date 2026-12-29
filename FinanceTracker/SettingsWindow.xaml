@@ -1,0 +1,88 @@
+﻿<Window x:Class="FinanceTracker.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройки" Height="640" Width="460"
+        WindowStartupLocation="CenterOwner"
+        Background="#0F172A" Foreground="#E2E8F0"
+        FontFamily="Segoe UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Настройки" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Тема" Foreground="#94A3B8"/>
+            <ComboBox x:Name="cbTheme" SelectionChanged="CbTheme_SelectionChanged" Margin="0,4,0,12">
+                <ComboBoxItem Content="Dark"/>
+                <ComboBoxItem Content="Light"/>
+            </ComboBox>
+
+            <TextBlock Text="Язык" Foreground="#94A3B8"/>
+            <ComboBox x:Name="cbLanguage" SelectionChanged="CbLanguage_SelectionChanged" Margin="0,4,0,12">
+                <ComboBoxItem Content="ru"/>
+                <ComboBoxItem Content="en"/>
+            </ComboBox>
+
+            <TextBlock Text="Смена пароля" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,16,0,8"/>
+
+            <TextBlock Text="Текущий пароль" Foreground="#94A3B8"/>
+            <Grid Margin="0,4,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="36"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <PasswordBox x:Name="txtCurrentPassword" Height="32" PasswordChanged="TxtCurrentPassword_PasswordChanged"/>
+                    <TextBox x:Name="txtCurrentPasswordVisible" Height="32" Visibility="Collapsed" TextChanged="TxtCurrentPasswordVisible_TextChanged"/>
+                </Grid>
+                <Button Grid.Column="1" x:Name="BtnToggleCur" Content="👁" Click="BtnToggleCur_Click" Margin="4,0,0,0" Padding="0"/>
+            </Grid>
+
+            <TextBlock Text="Новый пароль" Foreground="#94A3B8"/>
+            <Grid Margin="0,4,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="36"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <PasswordBox x:Name="txtNewPassword" Height="32" PasswordChanged="TxtNewPassword_PasswordChanged"/>
+                    <TextBox x:Name="txtNewPasswordVisible" Height="32" Visibility="Collapsed" TextChanged="TxtNewPasswordVisible_TextChanged"/>
+                </Grid>
+                <Button Grid.Column="1" x:Name="BtnToggleNew" Content="👁" Click="BtnToggleNew_Click" Margin="4,0,0,0" Padding="0"/>
+            </Grid>
+
+            <TextBlock Text="Повторите новый пароль" Foreground="#94A3B8"/>
+            <Grid Margin="0,4,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="36"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <PasswordBox x:Name="txtNewPassword2" Height="32" PasswordChanged="TxtNewPassword2_PasswordChanged"/>
+                    <TextBox x:Name="txtNewPassword2Visible" Height="32" Visibility="Collapsed" TextChanged="TxtNewPassword2Visible_TextChanged"/>
+                </Grid>
+                <Button Grid.Column="1" x:Name="BtnToggleNew2" Content="👁" Click="BtnToggleNew2_Click" Margin="4,0,0,0" Padding="0"/>
+            </Grid>
+
+            <Button Content="Изменить пароль" Click="BtnChangePassword_Click" Height="36" Background="#3B82F6" Foreground="White" Margin="0,0,0,10"/>
+            <TextBlock x:Name="lblPasswordStatus" Foreground="#FCA5A5" Margin="0,0,0,12" TextWrapping="Wrap"/>
+            <TextBlock Text="Секретный вопрос" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,16,0,8"/>
+
+            <TextBlock Text="Вопрос" Foreground="#94A3B8"/>
+            <ComboBox x:Name="cbQuestion" Margin="0,4,0,10" Height="32">
+                <ComboBoxItem Content="Кличка первого питомца?"/>
+                <ComboBoxItem Content="Город, где вы родились?"/>
+                <ComboBoxItem Content="Девичья фамилия матери?"/>
+                <ComboBoxItem Content="Любимое блюдо?"/>
+            </ComboBox>
+
+            <TextBlock Text="Ответ" Foreground="#94A3B8"/>
+            <TextBox x:Name="txtAnswer" Margin="0,4,0,10" Height="32"/>
+
+            <Button Content="Сохранить вопрос" Click="BtnSaveQuestion_Click" Height="36" Background="#3B82F6" Foreground="White" Margin="0,0,0,10"/>
+            <TextBlock x:Name="lblQuestionStatus" Foreground="#FCA5A5" Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Версия приложения: 1.0.1" Foreground="#94A3B8" Margin="0,8,0,16"/>
+            <Button Content="Удалить мой аккаунт" Click="BtnDeleteAccount_Click" Height="36" Background="#EF4444" Foreground="White"/>
+            <TextBlock x:Name="lblStatus" Foreground="#FCA5A5" Margin="0,10,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
